@@ -1,0 +1,2 @@
+order_id,amount,status,unexpected_col
+ORD-103,INVALID,COMPLETED,extra_data

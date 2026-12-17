@@ -1,0 +1,30 @@
+dataContractSpecification: 1.1.0
+id: urn:datacontract:poc:orders
+info:
+  title: Orders Bronze-to-Silver Contract
+  version: 1.0.0
+  owner: Data Engineering Team
+servers:
+  bronze:
+    type: dataframe
+    schema: lakekeeper.bronze
+models:
+  orders:
+    type: table
+    fields:
+      order_id:
+        type: string
+        required: true
+        unique: true
+      customer_email:
+        type: string
+        required: true
+        format: email
+      amount:
+        type: double
+        required: true
+        minimum: 0
+      status:
+        type: string
+        required: true
+        enum: ["PENDING", "COMPLETED", "CANCELLED"]

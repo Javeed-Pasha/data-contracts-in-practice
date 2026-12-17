@@ -1,0 +1,54 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: urn:datacontract:poc:orders
+name: Orders Bronze-to-Silver Contract
+version: 1.0.0
+status: draft
+description:
+  purpose: One row per customer order. Silver accepts only batches that pass this contract.
+  usage: amount is in US dollars (129.99), never in cents (12999).
+team:
+  name: Data Engineering Team
+servers:
+- server: bronze
+  type: custom
+  customProperties:
+  - property: customType
+    value: dataframe
+  schema: lakekeeper.bronze
+schema:
+- name: orders
+  physicalType: table
+  properties:
+  - name: order_id
+    physicalType: string
+    logicalType: string
+    required: true
+    unique: true
+  - name: customer_email
+    physicalType: string
+    logicalType: string
+    logicalTypeOptions:
+      format: email
+    required: true
+    quality:
+    - type: sql
+      description: Every email must look like name@domain.tld
+      query: SELECT COUNT(*) FROM orders WHERE customer_email NOT RLIKE '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'
+      mustBe: 0
+  - name: amount
+    physicalType: double
+    logicalType: number
+    description: Order amount in US dollars. A value above 10,000 usually means the source sent cents.
+    logicalTypeOptions:
+      minimum: 0
+      maximum: 10000
+    required: true
+  - name: status
+    physicalType: string
+    logicalType: string
+    required: true
+    enum:
+    - value: PENDING
+    - value: COMPLETED
+    - value: CANCELLED

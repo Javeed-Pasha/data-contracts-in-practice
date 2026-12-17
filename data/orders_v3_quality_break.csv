@@ -1,0 +1,2 @@
+order_id,customer_email,amount,status
+ORD-104,not-an-email,-50.00,SHIPPED

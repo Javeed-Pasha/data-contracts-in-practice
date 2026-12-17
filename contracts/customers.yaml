@@ -1,0 +1,35 @@
+version: 1.0.0
+kind: DataContract
+apiVersion: v3.2.0
+id: urn:datacontract:poc:customers
+name: Customers Bronze-to-Silver Contract
+status: draft
+servers:
+- server: bronze
+  type: custom
+  customProperties:
+  - property: customType
+    value: dataframe
+schema:
+- name: customers
+  physicalType: table
+  properties:
+  - name: customer_id
+    physicalType: string
+    logicalType: string
+    required: true
+  - name: full_name
+    physicalType: string
+    logicalType: string
+    required: true
+  - name: age
+    physicalType: integer
+    logicalType: integer
+    logicalTypeOptions:
+      minimum: 18
+    required: true
+  - name: is_active
+    physicalType: boolean
+    logicalType: boolean
+    required: true
+

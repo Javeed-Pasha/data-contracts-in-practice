@@ -1,0 +1,3 @@
+customer_id,full_name,age,is_active
+CUST-01,Sara Al-Qahtani,29,true
+CUST-02,Omar Hassan,35,false

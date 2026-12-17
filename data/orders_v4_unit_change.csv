@@ -1,0 +1,3 @@
+order_id,customer_email,amount,status
+ORD-105,carol@example.com,12999,COMPLETED
+ORD-106,dave@example.com,4550,PENDING
